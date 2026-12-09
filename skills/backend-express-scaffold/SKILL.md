@@ -107,10 +107,25 @@ Reglas de capas: `routes → controller → service → repository → prisma`. 
 | `cors` | CORS con origen explícito desde env. |
 | `morgan` | Log de peticiones HTTP (según tu stack). |
 | `helmet` | Cabeceras de seguridad HTTP. |
+| `dotenv` | Para el uso de variables de entorno. |
 | `zod` | Validación de env, requests y respuestas externas. |
 | `better-auth` | Autenticación y sesiones. |
 | `@prisma/client` + `prisma` (dev) | ORM; **misma versión** ambos. Añade `@prisma/adapter-pg` + `pg` si la versión lo requiere. |
- 
+
+### Dev (siempre)
+| Paquete | Para qué |
+| --- | --- |
+| `typescript` | Compilador y tipado estático de TypeScript. |
+| `tsx` | Ejecuta y observa archivos TypeScript sin `ts-node` ni `nodemon`. |
+| `@types/node` | Tipos de Node.js para APIs como `crypto`, `process`, `Buffer` y módulos nativos. |
+| `@types/express` | Tipos de Express para aplicaciones, routers y tipos de `Request`/`Response`. |
+| `@types/cors` | Tipos para el middleware CORS. |
+| `@types/morgan` | Tipos para el middleware de logs HTTP Morgan. |
+| `vitest` | Framework de pruebas unitarias e integración. |
+| `supertest` | Pruebas HTTP de endpoints Express. |
+| `@types/supertest` | Tipos de TypeScript para Supertest. |
+| `@vitest/coverage-v8` | Reportes de cobertura con Vitest mediante V8. |
+
 ### Recomendadas por defecto (⭐ se instalan si el usuario no dice lo contrario)
 | Paquete | Para qué |
 | --- | --- |
