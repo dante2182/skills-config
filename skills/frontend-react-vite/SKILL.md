@@ -35,14 +35,38 @@ Elige **una sola** librería de componentes principal. No mezcles dos sistemas d
 | **Radix Themes** | Sistema de diseño listo, simple y accesible sobre Radix. | No | `Theme` raíz + CSS del paquete. |
 | **DaisyUI** | Prototipos rápidos con clases semánticas sobre Tailwind, poco JS. | Sí | Plugin de Tailwind; sin componentes React propios. |
  
-Complementos habituales (no sustituyen a la librería principal): registries compatibles con shadcn para componentes animados (p. ej. Magic UI, Aceternity UI — verifica que sigan mantenidos), `motion` para animaciones.
- 
-Reglas:
-- Si el usuario no indica nada, usa **shadcn/ui**.
-- Si el proyecto es un panel con muchas tablas/formularios y el usuario no quiere diseñar componentes, propón Mantine o Ant Design como alternativa y explica el trade-off.
-- Si la librería **no** usa Tailwind, no instales Tailwind, `tailwind-merge`, `clsx` ni `class-variance-authority`, y omite `lib/utils.ts` (`cn`).
-- Cada librería exige su provider en `app/providers.tsx`.
- 
+### 2.1 Librerías principales de componentes UI
+
+#### Sistemas base y ecosistemas completos
+| Librería | Cuándo elegirla | ¿Requiere Tailwind? | Notas de integración |
+| --- | --- | :---: | --- |
+| **shadcn/ui** (por defecto) | Control total del código, diseño propio y apps modernas. Base estándar sobre primitivas accesibles (Radix/Base UI). | Sí | Inicializa con el CLI oficial (`pnpm dlx`); genera `components.json` y `components/ui`. Tras cada `shadcn add`, fija versiones exactas. |
+| **Origin UI** | Extensión de `shadcn/ui` cuando necesitas cientos de variaciones listas y ultra pulidas de inputs, selectores, tablas y controles funcionales. | Sí | Copy-paste directo o vía CLI compatible con el registry de `shadcn`; hereda las variables CSS de tu tema. |
+| **Mantine** | Dashboards y apps con muchos componentes y hooks listos (formularios, fechas, notificaciones, tablas). | No | Provider raíz; estilos propios (CSS modules). Tailwind es opcional y no recomendable mezclarlo. |
+| **HeroUI** (antes NextUI) | Look moderno y animado con componentes listos sobre Tailwind. | Sí | Plugin de Tailwind + provider raíz; confirma el flujo vigente antes de instalar. |
+| **Chakra UI** | Prototipado rápido con props de estilo y theming propio. | No | Provider + sistema de tema; la integración cambia entre versiones mayores: confirma en context7. |
+| **MUI (Material UI)** | Apps con Material Design o equipos que ya lo conocen. | No | Emotion/estilos propios; tema con `ThemeProvider`. |
+| **Ant Design** | Paneles administrativos y herramientas internas con tablas/formularios complejos. | No | `ConfigProvider`; bundle más pesado. |
+| **Radix Themes** | Sistema de diseño listo, simple y accesible sobre Radix. | No | `Theme` raíz + CSS del paquete. |
+| **DaisyUI** | Prototipos rápidos con clases semánticas sobre Tailwind y poco JS. | Sí | Plugin de Tailwind; sin componentes React propios. |
+
+---
+
+#### Librerías de microinteracciones, movimiento y estética moderna (Copy-Paste)
+Ideales para landing pages, portafolios creativos y secciones hero con alto impacto visual. Funcionan bajo el modelo de copiar código al repositorio (sin dependencias pesadas globales).
+
+| Librería | Cuándo elegirla | ¿Requiere Tailwind? | Notas de integración |
+| --- | --- | :---: | --- |
+| **React Bits** | Efectos de texto cinéticos, fondos interactivos (shaders, partículas, auroras) y tarjetas con físicas. | Opcional | Ofrece variantes en CSS puro o Tailwind (`JS/TS`). Requiere `motion` o `gsap` según el componente; vigila el rendimiento en móvil. |
+| **Motion Primitives** | Microinteracciones sutiles y elegantes: textos animados, docks estilo macOS, sliders infinitos y transiciones de estado. | Sí | Copy-paste directo; requiere instalar `motion` (antes `framer-motion`). Muy ligero y composable con `shadcn/ui`. |
+| **Animate UI** | Controles cotidianos (tabs, acordeones, modales, botones) con físicas y transiciones fluidas listas para producción. | Sí | Compatible con el CLI de `shadcn` (`npx shadcn@latest add ...`); requiere `motion` y primitivas de Radix. |
+| **Skiper UI** | Portafolios creativos y experiencias experimentales con animaciones llamativas y layouts poco convencionales. | Sí | Instalación vía CLI o copy-paste directo al repo; depende de `motion` y utilidades de Tailwind. |
+| **Kokonut UI** | Interfaces con estética de startup de IA: inputs de voz animados, fondos geométricos y bloques hero modernos. | Sí | Compatible con el registry de `shadcn`; combina Tailwind CSS, `motion` e iconos de `lucide-react`. |
+| **Cult UI** | Interacciones juguetonas y dinámicas como carruseles 3D, paneles flotantes y tarjetas expandibles. | Sí | Copy-paste o CLI compatible con `shadcn`; requiere `motion`. |
+| **Animata** | Catálogo abierto de microinteracciones, loaders creativos y efectos hover sin depender siempre de librerías de física. | Sí | Copy-paste directo; muchos componentes usan únicamente keyframes y transiciones nativas de Tailwind. |
+| **Vengeance UI** | Secciones completas y bloques animados con estética oscura, bordes brillantes y efectos spotlight. | Sí | Copy-paste directo al proyecto; requiere Tailwind CSS y `motion`. |
+| **21st.dev** *(Directorio)* | Buscar componentes específicos creados por la comunidad (pricing, heroes, inputs) con vista previa en vivo. | Sí | No es una librería única; permite instalar bloques individuales directo vía CLI de `shadcn` o mediante MCP en editores con IA. |
+
 ## 3. Catálogo de utilidades (elige por necesidad)
  
 Instala solo lo que el proyecto necesita. Los marcados ⭐ son los **valores por defecto** si el usuario no dice nada.
