@@ -104,9 +104,9 @@ Diferencias por tipo de proyecto:
 ### `.prettierrc`
 ```json
 {
-  "semi": true,
+  "semi": false,
   "singleQuote": true,
-  "trailingComma": "all",
+  "trailingComma": "none",
   "printWidth": 100,
   "tabWidth": 2,
   "useTabs": false,
@@ -115,7 +115,13 @@ Diferencias por tipo de proyecto:
   "endOfLine": "lf"
 }
 ```
-Con Tailwind, añade `"plugins": ["prettier-plugin-tailwindcss"]` (debe ser el **último** plugin) y, si la versión de Tailwind lo exige, la opción que apunta a su hoja de estilos (`tailwindStylesheet`) y `tailwindFunctions: ["cn", "cva"]`.
+Con Tailwind, añade `"plugins": ["prettier-plugin-tailwindcss"]` (debe ser el **último** plugin) y `"tailwindFunctions": ["cn", "cva"]`.
+
+Configura siempre `tailwindStylesheet`, relativo a la ubicación del config:
+- **nextjs:** `"tailwindStylesheet": "./app/globals.css"`
+- **react-vite:** `"tailwindStylesheet": "./src/styles/globals.css"`
+
+`prettier-plugin-tailwindcss` debe quedar instalado como devDependency en cada proyecto: Prettier resuelve los plugins desde el `cwd`, no desde la configuración.
  
 ### `.prettierignore`
 ```text

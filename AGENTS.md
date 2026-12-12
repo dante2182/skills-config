@@ -38,7 +38,56 @@ Todo `package.json` que crees o modifiques debe seguir este orden de campos:
 - Todo proyecto nuevo debe tener ESLint (flat config) + Prettier ejecutándose por separado, `.prettierignore`, `.gitignore`, `.editorconfig`, `.npmrc` (`save-exact=true`), `.nvmrc` y hooks con Husky + lint-staged. Se configuran con la skill `project-tooling-setup`.
 - Scripts obligatorios en `package.json`: `typecheck`, `lint`, `lint:fix`, `format`, `format:check`, `test` y `check` (ejecuta todos los anteriores).
 - No omitas hooks (`--no-verify`) sin autorización explícita.
- 
+
+## Formato (Prettier)
+
+### Frontend (Next.js y React + Vite)
+Opciones base del `.prettierrc`:
+```json
+{
+  "semi": false,
+  "singleQuote": true,
+  "trailingComma": "none",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "arrowParens": "always",
+  "bracketSpacing": true,
+  "endOfLine": "lf"
+}
+```
+- Con Tailwind añade `"plugins": ["prettier-plugin-tailwindcss"]` y `"tailwindFunctions": ["cn", "cva"]`.
+- `tailwindStylesheet` es **por proyecto** y se resuelve relativo al config: Next.js → `./app/globals.css`; React + Vite → `./src/styles/globals.css`. Nunca lo fijes en una configuración compartida.
+- `prettier-plugin-tailwindcss` debe estar instalado en cada proyecto: Prettier resuelve los plugins desde el `cwd`.
+
+### Backend (Express)
+Sigue exactamente estos pasos:
+1. **Instalación:** verifica si `prettier` está en `devDependencies`. Si no lo está, instálalo con el gestor de paquetes del proyecto (`pnpm add -D -E prettier`).
+2. **Configuración (`.prettierrc`):** crea o actualiza el archivo en la raíz del proyecto con este contenido exacto:
+```json
+{
+  "semi": false,
+  "singleQuote": true,
+  "trailingComma": "none",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "arrowParens": "always",
+  "bracketSpacing": true,
+  "endOfLine": "lf"
+}
+```
+3. **Ignorar archivos (`.prettierignore`):** crea o actualiza el archivo en la raíz del proyecto incluyendo:
+```text
+node_modules
+dist
+build
+coverage
+.env
+```
+4. **Scripts (`package.json`):** asegúrate de que existan los scripts `"format": "prettier --write ."` y `"format:check": "prettier --check ."` en el `package.json` (sin sobrescribir scripts existentes si tienen otro nombre; solo agrégalos si faltan).
+5. **Formateo inicial:** ejecuta el script de formateo (`pnpm format`) para aplicar estas reglas a todo el código fuente del proyecto.
+
 ## Forma de trabajar
 - Haz cambios mínimos y enfocados; no refactorices código no relacionado con la tarea.
 - Si el requisito es ambiguo y afecta la arquitectura, haz como máximo 3 preguntas antes de implementar.
